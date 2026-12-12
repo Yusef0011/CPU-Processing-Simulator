@@ -1,0 +1,694 @@
+/*^_~*/
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;500;600;700;800&display=swap');
+
+:root{
+    --bg:#090c10;
+    --panel:#11171e;
+
+    --orange:#ff9d42;
+    --blue:#45baff;
+    --red:#ff5265;
+    --green:#65e9ad;
+
+    --text:#e5edf5;
+    --muted:#71808e;
+
+    --heat:0;
+    --hot:hsl(36,100%,58%);
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+body{
+    min-height:100vh;
+    background:
+        radial-gradient(ellipse at 50% 35%, #18212b 0%, transparent 65%),
+        var(--bg);
+    color:var(--text);
+    font-family:'Rajdhani', sans-serif;
+    overflow-x:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    opacity:.13;
+    background-image:
+        linear-gradient(#ffffff08 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+    background-size:35px 35px;
+}
+
+.system{
+    width:min(1350px, 94%);
+    margin:auto;
+    position:relative;
+    z-index:1;
+}
+
+
+/* ─────────── LAYOUT ─────────── */
+
+.workspace{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+    padding:28px 0;
+}
+
+
+/* ─────────── HARDWARE BOARD ─────────── */
+
+.hardware{
+    position:relative;
+    height:560px;
+    background:
+        radial-gradient(ellipse at center, #202a35 0%, #11171e 60%, #0c1117 100%);
+    border:1px solid #ffffff19;
+    border-radius:13px;
+    overflow:hidden;
+    box-shadow:
+        inset 0 0 50px #00000080,
+        0 20px 70px #00000050;
+    transition:box-shadow .45s;
+}
+
+.hardware::before{
+    content:"";
+    position:absolute;
+    inset:12px;
+    border:1px solid #ffffff0b;
+    border-radius:8px;
+    pointer-events:none;
+    z-index:5;
+}
+
+.hardware::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    opacity:.12;
+    background-image:radial-gradient(#8b9aaa 1px, transparent 1px);
+    background-size:18px 18px;
+}
+
+body.throttling .hardware{
+    box-shadow:
+        inset 0 0 50px #00000080,
+        0 0 55px #ff3c3230,
+        0 20px 70px #00000050;
+}
+
+.circuit-layer{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:1;
+    overflow:visible;
+}
+
+
+/* ─────────── ENGRAVED TITLE ─────────── */
+
+.engraved-title{
+    position:absolute;
+    top:22px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:6;
+    font:800 26px 'Orbitron';
+    letter-spacing:8px;
+    text-transform:uppercase;
+    color:#2a3038;
+    text-shadow:
+        0 1px 0 #0a0c0f,
+        0 -1px 0 #5a636c,
+        1px 0 0 #0a0c0f,
+        -1px 0 0 #5a636c,
+        0 0 10px rgba(0,0,0,0.85);
+    opacity:0.9;
+    pointer-events:none;
+    white-space:nowrap;
+    filter:drop-shadow(0 0 2px #000);
+}
+
+
+/* ─────────── CIRCUITS ─────────── */
+
+.circuit-path{
+    fill:none;
+    stroke:#53606a;
+    stroke-width:2;
+    opacity:.45;
+}
+
+.circuit-core{
+    fill:none;
+    stroke-width:1;
+    opacity:.2;
+    transition:opacity .5s;
+}
+
+.circuit-glow{
+    fill:none;
+    stroke-width:3;
+    stroke-linecap:round;
+    stroke-dasharray:7 15;
+    opacity:0;
+    filter:drop-shadow(0 0 5px currentColor);
+    transition:opacity .5s;
+}
+
+body.active .circuit-glow{
+    opacity:.85;
+    animation:dataFlow 1s linear infinite;
+}
+
+body.active .circuit-core{ opacity:.55; }
+
+@keyframes dataFlow{ to{ stroke-dashoffset:-44; } }
+
+.data-packet{
+    opacity:0;
+    pointer-events:none;
+    filter:
+        drop-shadow(0 0 4px currentColor)
+        drop-shadow(0 0 9px currentColor);
+}
+
+
+/* ─────────── HEAT OVERLAY ─────────── */
+
+.heat-overlay{
+    position:absolute;
+    inset:0;
+    z-index:2;
+    pointer-events:none;
+    background:
+        radial-gradient(circle at 50% 50%,
+            rgba(255,90,45,.55) 0%,
+            rgba(255,45,25,.20) 42%,
+            transparent 72%);
+    opacity:var(--heat);
+    mix-blend-mode:screen;
+    transition:opacity .25s linear;
+}
+
+/* هشدار اضطراری حالا پایین وسط برد است */
+.throttle-warning{
+    position:absolute;
+    bottom:22px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:6;
+
+    padding:6px 15px;
+    border-radius:5px;
+
+    font:700 11px 'Orbitron';
+    letter-spacing:2px;
+    color:#ffd9d5;
+
+    background:rgba(255,45,45,.14);
+    border:1px solid rgba(255,90,90,.55);
+
+    opacity:0;
+    transition:opacity .3s;
+    white-space:nowrap;
+}
+
+body.throttling .throttle-warning{
+    opacity:1;
+    animation:warnFlash .85s infinite;
+}
+
+@keyframes warnFlash{
+    50%{
+        background:rgba(255,45,45,.35);
+        box-shadow:0 0 22px #ff3c3280;
+    }
+}
+
+
+/* ─────────── CPU ─────────── */
+
+.cpu{
+    position:absolute;
+    width:240px;
+    height:240px;
+    left:50%;
+    top:50%;
+    transform:translate(-50%, -50%);
+    z-index:3;
+    transition:filter .5s;
+}
+
+.cpu-pins{
+    position:absolute;
+    inset:-10px;
+    border:9px dotted #69747c;
+    border-radius:13px;
+    background:repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 8px,
+        #bd9057 9px,
+        transparent 11px
+    );
+    opacity:.8;
+    transition:.5s;
+}
+
+.cpu-body{
+    position:absolute;
+    inset:9px;
+    padding:9px;
+    border-radius:9px;
+    background:linear-gradient(145deg, #66727d, #202932 45%, #46515b);
+    box-shadow:
+        inset 0 2px 3px #ffffff55,
+        inset 0 -5px 8px #00000080,
+        0 12px 25px #00000080;
+}
+
+.cpu-inner{
+    height:100%;
+    border:2px solid #89939c;
+    border-radius:5px;
+    background:radial-gradient(circle at center, #27343e, #10171d 70%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    position:relative;
+    overflow:hidden;
+    isolation:isolate;
+    gap:10px;
+}
+
+.cpu-inner::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(130deg, #ffffff16, transparent 45%);
+}
+
+.cpu-inner::after{
+    content:"";
+    position:absolute;
+    z-index:2;
+    left:0; right:0;
+    top:-45%;
+    height:45%;
+    opacity:0;
+    pointer-events:none;
+    background:linear-gradient(
+        180deg,
+        transparent,
+        #ffad5c20,
+        #ffad5c90,
+        #ffffff35,
+        transparent
+    );
+    filter:blur(5px);
+}
+
+body.active .cpu-inner::after{
+    opacity:1;
+    animation:cpuScanner 2.8s linear infinite;
+}
+
+@keyframes cpuScanner{
+    0%{ top:-45%; }
+    100%{ top:110%; }
+}
+
+.cpu-label,
+.cpu-model,
+.cpu-frequency{ position:relative; z-index:3; }
+
+.cpu-label{
+    font:800 20px 'Orbitron';
+    letter-spacing:4px;
+    color:#dce5ed;
+}
+
+.cpu-core{
+    width:62px;
+    height:62px;
+    border:2px solid #697b87;
+    background:radial-gradient(circle, #344653, #101820);
+    border-radius:12px;
+    transition:.4s;
+    box-shadow:inset 0 0 20px #000;
+}
+
+.cpu-model{
+    font:500 8px 'Orbitron';
+    color:#788a99;
+}
+
+.cpu-frequency{
+    color:var(--hot);
+    font:600 12px 'Orbitron';
+    transition:color .2s;
+}
+
+body.active .cpu{
+    filter:drop-shadow(0 0 calc(14px + var(--heat) * 26px) #ff9d4240);
+}
+
+body.active .cpu-pins{
+    border-color:#d7a46d;
+    filter:drop-shadow(0 0 5px #ff9d4260);
+}
+
+body.active .cpu-core{
+    background:radial-gradient(circle, #ffffff, var(--hot) 35%, #3a1206);
+    border-color:var(--hot);
+    box-shadow:
+        0 0 calc(12px + var(--heat) * 30px) var(--hot),
+        0 0 calc(30px + var(--heat) * 75px) var(--hot),
+        inset 0 0 15px #ffffff;
+    animation:corePulse 2s infinite alternate;
+}
+
+body.active .cpu-inner{
+    box-shadow:inset 0 0 35px #ff9d421c;
+}
+
+@keyframes corePulse{
+    from{ filter:brightness(.85); }
+    to{ filter:brightness(1.35); }
+}
+
+/* heat rings around the die */
+.heat-wave{
+    position:absolute;
+    left:50%;
+    top:50%;
+    width:120px;
+    height:120px;
+    margin:-60px 0 0 -60px;
+    border-radius:50%;
+    border:2px solid var(--hot);
+    opacity:0;
+    pointer-events:none;
+    z-index:4;
+}
+
+body.active .heat-wave{ animation:heatRing 2.4s linear infinite; }
+body.active .wave-2{ animation-delay:1.2s; }
+
+@keyframes heatRing{
+    0%{
+        transform:scale(.5);
+        opacity:calc(var(--heat) * .75);
+    }
+    100%{
+        transform:scale(2.3);
+        opacity:0;
+    }
+}
+
+
+/* ─────────── MODULES ─────────── */
+
+.module{
+    position:absolute;
+    z-index:4;
+    width:135px;
+    height:85px;
+    background:linear-gradient(145deg, #222e39, #11171e);
+    border:1px solid #67727c55;
+    border-radius:7px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:12px;
+    gap:3px;
+    box-shadow:0 8px 18px #00000060;
+    transition:.4s;
+}
+
+.module::before{
+    content:"";
+    position:absolute;
+    left:0; top:10px; bottom:10px;
+    width:3px;
+    background:var(--module-color);
+    opacity:.6;
+    border-radius:3px;
+}
+
+.module strong{ font:700 20px 'Orbitron'; color:#dce5ec; }
+.module-state{ font-size:10px; letter-spacing:1px; color:#64727e; }
+
+.ram{ top:65px; left:9%; --module-color:var(--blue); }
+.gpu{ top:65px; right:9%; --module-color:var(--red); }
+.storage{ bottom:65px; left:9%; --module-color:var(--green); }
+.io{ bottom:65px; right:9%; --module-color:var(--orange); }
+
+body.active .module{
+    border-color:var(--module-color);
+    box-shadow:
+        0 0 12px color-mix(in srgb, var(--module-color), transparent 80%),
+        inset 0 0 15px color-mix(in srgb, var(--module-color), transparent 93%);
+}
+
+body.active .module-state{ color:var(--module-color); }
+
+
+/* ─────────── CONTROL DECK ─────────── */
+
+.control-deck{
+    display:grid;
+    grid-template-columns:280px minmax(0, 1fr);
+    gap:18px;
+}
+
+.panel{
+    background:linear-gradient(145deg, #151d25, #0d1319);
+    border:1px solid #ffffff15;
+    border-radius:10px;
+    padding:18px 20px;
+}
+
+
+/* ⌈ power ⌉*/
+
+.power-panel{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    align-items:flex-start;
+    justify-content:center;
+}
+
+#powerButton{
+    background:linear-gradient(135deg, #ffb86c, #c96a25);
+    color:#17120e;
+    border:1px solid #ffcf9c;
+    padding:13px 23px;
+    border-radius:5px;
+    font:700 12px 'Orbitron';
+    cursor:pointer;
+    box-shadow:0 0 20px #ff9d4220;
+    transition:.25s;
+}
+
+#powerButton:hover:not(:disabled){
+    transform:translateY(-2px);
+    box-shadow:0 0 25px #ff9d4260;
+}
+
+#powerButton:disabled{ cursor:wait; opacity:.65; }
+
+.power-symbol{ font-size:17px; vertical-align:middle; margin-right:7px; }
+
+#powerMessage{
+    color:#71808e;
+    font:500 10px 'Orbitron';
+    letter-spacing:1px;
+}
+
+/* thermal */
+
+.stress-panel{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+}
+
+.panel-head{
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    gap:10px;
+}
+
+.thermal-state{
+    font:600 10px 'Orbitron';
+    letter-spacing:1.5px;
+    padding:4px 10px;
+    border-radius:4px;
+    border:1px solid #2c3843;
+    color:#7b8b98;
+    background:#0e151b;
+    transition:.3s;
+    white-space:nowrap;
+}
+
+.thermal-state.nominal{ color:var(--green); border-color:#1d5c42; }
+.thermal-state.high{ color:var(--orange); border-color:#6b4520; }
+.thermal-state.critical{
+    color:var(--red);
+    border-color:#7a2029;
+    background:#1d0d10;
+    animation:warnFlash .9s infinite;
+}
+
+.slider-row{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.slider-label{
+    font:600 9px 'Orbitron';
+    letter-spacing:1.5px;
+    color:#81909d;
+}
+
+.load-badge{
+    font:600 13px 'Orbitron';
+    color:var(--hot);
+    min-width:52px;
+    text-align:right;
+}
+
+input[type="range"]{
+    -webkit-appearance:none;
+    appearance:none;
+    flex:1;
+    height:6px;
+    border-radius:99px;
+    outline:none;
+    cursor:pointer;
+    background:linear-gradient(90deg, #ffb86c, #ff5265);
+    opacity:.9;
+    transition:opacity .2s;
+}
+
+input[type="range"]:disabled{ opacity:.3; cursor:not-allowed; }
+
+input[type="range"]::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    width:18px; height:18px;
+    border-radius:50%;
+    background:#0d1319;
+    border:2px solid var(--hot);
+    box-shadow:0 0 12px var(--hot);
+    cursor:pointer;
+    transition:transform .15s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover{ transform:scale(1.15); }
+
+input[type="range"]::-moz-range-thumb{
+    width:16px; height:16px;
+    border-radius:50%;
+    background:#0d1319;
+    border:2px solid var(--hot);
+    box-shadow:0 0 12px var(--hot);
+    cursor:pointer;
+}
+
+.stats-row{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(95px, 1fr));
+    gap:12px;
+    border-top:1px solid #ffffff12;
+    padding-top:14px;
+}
+
+.stat span{
+    display:block;
+    font:500 8px 'Orbitron';
+    letter-spacing:1px;
+    color:#81909d;
+    margin-bottom:5px;
+}
+
+.stat strong{
+    font:600 16px 'Orbitron';
+    color:#e7edf4;
+}
+
+#stressButton{
+    align-self:flex-start;
+    background:linear-gradient(135deg, #ff6b52, #a5241a);
+    color:#1a0b08;
+    border:1px solid #ff8f7a;
+    padding:12px 22px;
+    border-radius:5px;
+    font:700 11px 'Orbitron';
+    letter-spacing:1px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+#stressButton:hover:not(:disabled){
+    transform:translateY(-2px);
+    box-shadow:0 0 25px #ff526560;
+}
+
+#stressButton.active{
+    background:linear-gradient(135deg, #ffd166, #ff8b3d);
+    border-color:#fff0c9;
+}
+
+#stressButton:disabled{ opacity:.4; cursor:not-allowed; }
+
+
+/* ─────────── RESPONSIVE SEC~~─────────── */
+
+@media (max-width:850px){
+    .control-deck{ grid-template-columns:1fr; }
+    .power-panel{ flex-direction:row; align-items:center; flex-wrap:wrap; }
+}
+
+@media (max-width:550px){
+    .hardware{ height:440px; }
+
+    .cpu{ width:170px; height:170px; }
+
+    .module{
+        width:105px;
+        height:70px;
+        padding:8px;
+    }
+
+    .module strong{ font-size:15px; }
+
+    .ram, .storage{ left:5%; }
+    .gpu, .io{ right:5%; }
+
+    .engraved-title{ font-size:18px; letter-spacing:4px; top:14px; }
+
+    .throttle-warning{ font-size:9px; letter-spacing:1px; bottom:14px; }
+
+    .stat strong{ font-size:13px; }
+}
+
+@media (prefers-reduced-motion:reduce){
+    *, *::before, *::after{
+        animation-duration:.01ms !important;
+        animation-iteration-count:1 !important;
+        transition-duration:.01ms !important;
+    }
+}

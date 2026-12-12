@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CPU SIMULATOR</title>
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="system">
+
+    <main class="workspace">
+
+        <div class="hardware" id="hardware">
+
+            <svg
+                class="circuit-layer"
+                id="circuitLayer"
+                viewBox="0 0 1000 560"
+                preserveAspectRatio="none">
+            </svg>
+
+            <div class="heat-overlay"></div>
+
+            <div class="engraved-title">CPU SIMULATOR</div>
+
+            <div class="throttle-warning">
+                ⚠ THERMAL THROTTLING
+            </div>
+
+
+            <div class="cpu" id="cpu">
+
+                <div class="heat-wave"></div>
+                <div class="heat-wave wave-2"></div>
+
+                <div class="cpu-pins"></div>
+
+                <div class="cpu-body">
+                    <div class="cpu-inner">
+
+                        <span class="cpu-label">COREX</span>
+
+                        <div class="cpu-core"></div>
+
+                        <span class="cpu-model">
+                            CX-01 / CENTRAL UNIT
+                        </span>
+
+                        <span class="cpu-frequency" id="cpuFrequency">
+                            0.00 GHz
+                        </span>
+
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="module ram" data-module="ram">
+                <strong>RAM</strong>
+                <span class="module-state">STANDBY</span>
+            </div>
+
+            <div class="module gpu" data-module="gpu">
+                <strong>GPU</strong>
+                <span class="module-state">STANDBY</span>
+            </div>
+
+            <div class="module storage" data-module="storage">
+                <strong>SSD</strong>
+                <span class="module-state">STANDBY</span>
+            </div>
+
+            <div class="module io" data-module="io">
+                <strong>I/O</strong>
+                <span class="module-state">STANDBY</span>
+            </div>
+
+        </div>
+
+
+        <div class="control-deck">
+
+            <section class="panel power-panel">
+
+                <button id="powerButton">
+                    <span class="power-symbol">⏻</span> POWER ON
+                </button>
+
+                <span id="powerMessage">AWAITING POWER INPUT</span>
+            </section>
+
+
+            <section class="panel stress-panel">
+
+                <div class="panel-head">
+                    <span class="thermal-state offline" id="thermalState">OFFLINE</span>
+                </div>
+
+                <div class="slider-row">
+                    <span class="slider-label">LOAD</span>
+                    <input
+                        type="range"
+                        id="loadSlider"
+                        min="0"
+                        max="100"
+                        step="1"
+                        value="15"
+                        disabled />
+                    <span class="load-badge" id="loadValue">15%</span>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat">
+                        <span>LOAD</span>
+                        <strong id="statLoad">0%</strong>
+                    </div>
+                    <div class="stat">
+                        <span>TEMPERATURE</span>
+                        <strong id="statTemp">-- °C</strong>
+                    </div>
+                    <div class="stat">
+                        <span>FREQUENCY</span>
+                        <strong id="statFreq">0.00 GHz</strong>
+                    </div>
+                    <div class="stat">
+                        <span>CYCLES</span>
+                        <strong id="statCycles">0</strong>
+                    </div>
+                </div>
+
+                <button id="stressButton" disabled>MAX STRESS</button>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>
