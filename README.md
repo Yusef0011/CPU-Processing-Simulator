@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="assets/logo.png" width="650" alt="COREX Logo">
-</p>
+
 # ⚡ COREX — CPU Processing Simulator
 
 <p align="center">
