@@ -109,7 +109,7 @@ The goal of COREX is to create an interactive and visually engaging representati
 ## 👨‍💻 Author
 
 <p align="center">
-  <b>P O L M A X</b>
+  <b>⁜ P O L M A X ⁜</b>
 </p>
 
 ---
